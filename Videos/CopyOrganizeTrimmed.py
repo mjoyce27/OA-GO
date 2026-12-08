@@ -35,7 +35,7 @@ def copy_trial_video(src_path, dest_root, subject, cam):
     session = CAMERA_SESSION_MAP[cam]
     trial_name = src_path.stem  # filename without extension
 
-    dest_dir = dest_root / subject / session / cam / "InputMedia" / trial_name
+    dest_dir = dest_root / subject / session / "Videos" / cam / "InputMedia" / trial_name
     dest_dir.mkdir(parents=True, exist_ok=True)
 
     dest_path = dest_dir / f"{trial_name}{VIDEO_EXT}"
