@@ -17,7 +17,7 @@ from pathlib import Path
 import EMGcommon
 
 # subject numbers to process 
-subjects = ["S01"]
+subjects = ["S05"]
 
 # filepaths
 BASE_DIR = Path(r"G:\Shared drives\HIT\A_OA-GO\Data")

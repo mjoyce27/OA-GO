@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 
 # Specifiy subject number
-SUBJECT = "S04"
+SUBJECT = "S05"
 
 GASAVOID_PATH = Path(r"G:\My Drive\NMBL\OAMuscleCoordination\cionic-python\recordings\nmbl\mcr\GasAvoid")
 FREEFORM_PATH = Path(r"G:\My Drive\NMBL\OAMuscleCoordination\cionic-python\recordings\nmbl\mcr\free-form")

@@ -18,7 +18,7 @@ from pathlib import Path
 import EMGcommon
 
 
-subjects = ["S01"]
+subjects = ["S05"]
 
 # filepaths
 BASE_DIR = Path(r"G:\Shared drives\HIT\A_OA-GO\Data")
@@ -29,11 +29,23 @@ MUSCLES = ["FBL_MG", "FBL_SOL"]
 TARGET_FS = 1200
 
 
+WRAP_PERIOD_S = 2 ** 32 / 1e6  # elapsed_s is a uint32 microsecond counter that overflows every ~4294.967s
+
+
+def unwrap_elapsed_s(t):
+    """Undo the ~71.6-minute uint32 microsecond-counter overflow in elapsed_s."""
+    wraps = np.diff(t) < -WRAP_PERIOD_S / 2
+    offsets = np.cumsum(wraps) * WRAP_PERIOD_S
+    return t + np.concatenate(([0.0], offsets))
+
+
 def read_cionic_npz(path):
     """Cionic files in .npz format"""
     file = np.load(path)
     df = pd.DataFrame(file['SI_10000004_emg']).rename(columns={'c3': 'FBL_MG', 'c4': 'FBL_SOL'})
-    return df.drop_duplicates(subset='elapsed_s')
+    df = df.drop_duplicates(subset='elapsed_s')
+    df['elapsed_s'] = unwrap_elapsed_s(df['elapsed_s'].to_numpy())
+    return df
 
 
 def load_channel(df, muscle):
