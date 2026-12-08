@@ -19,11 +19,11 @@ from ultralytics import YOLO
 
 
 # ============== CONFIG ==============
-SUBJECT = "OA_GO_S05"
-DATE = "8-17-2026"
-CAM = "Cam4b"
-TRIALS = ["baseline", "feedback1", "feedback2", "feedback3", "feedback4", "feedback5"]
-SOURCE = r"W:\OA_GaitRetraining\OA_GaitOutside"   # base path to input videos
+SUBJECT = "S15"
+DATE = "11-18-2026"
+CAM = "Cam1b"
+TRIALS = ["baseline", "feedback1"] # "baseline", "feedback1", "feedback2", "feedback3", "feedback4", "feedback5"
+SOURCE = r"G:\Shared drives\HIT\A_OA-GO\Data"   # base path to input videos
 OUTPUT = r"G:\Shared drives\HIT\A_OA-GO\Data"                      # base path for output excel file of regions to trim
 WEIGHTS = r"C:\Users\miche\NMBL\YOLOv8-HumanDetection\best.pt"            # path to model weights
 CONF = 0.4                     # confidence threshold (0-1)

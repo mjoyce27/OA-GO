@@ -16,14 +16,17 @@ from pathlib import Path
 import pandas as pd
 
 # Change per subject
-SUBJECT = "OA_GO_S05"
-DATE = "8-17-2026"
+SUBJECT = "S15"
+DATE = "11-18-2026"
+# Which trials to trim, in this order. Cut this down to re-run just a subset,
+#TRIALS = ["baseline", "feedback1", "feedback2", "feedback3", "feedback4", "feedback5"].
+TRIALS = ["baseline", "feedback1"]
 
 ###############################################################################
 # CONFIG
 ###############################################################################
 # File Paths
-DATA_DIR = Path(r"W:\OA_GaitRetraining\OA_GaitOutside")
+DATA_DIR = Path(r"G:\Shared drives\HIT\A_OA-GO\Data")
 # Full videos
 VIDEO_DIR = Path(os.path.join(DATA_DIR, SUBJECT, "Videos"))
 # Output trimmed videos here
@@ -36,7 +39,7 @@ TRIM_LENGTH = 360
 # cams in each setup group
 CAMERA_GROUPS = {
     "near": ["1b", "2b", "3b"],
-    "far":  ["4b", "5b", "7b"],
+    #"far":  ["4b", "5b", "7b"],
 }
 # Folder naming pattern, e.g. "Cam1b"
 def cam_folder_name(cam: str) -> str:
@@ -90,20 +93,21 @@ def group_for_cam(cam: str) -> str:
 
 
 # function for reading the per-trial segment files output by FrameTrimmingDetection.py
-def load_windows(segments_dir: Path) -> list:
+def load_windows(segments_dir: Path, trials: list) -> list:
     """
     Scans `segments_dir` for files named "<trial>_Cam<cam>.xlsx" and returns a
     list of dicts:
         {trial, camsetup, start_frame, end_frame, num_frames}
-    in file order, then row order within each file.
+    in `trials` order, then file order, then row order within each file.
+
+    Only the trials named in `trials` are loaded, so a subset can be re-run
+    on its own.
 
     For Cam1b (near) files, the first segment runs from frame 0 to its
     EndFrame (this is the syncing task, hand punch). Every other segment (all Cam4b/far segments, and later Cam1b
     segments) runs from (EndFrame - TRIM_LENGTH) to EndFrame.
     """
-    segment_files = sorted(segments_dir.glob("*.xlsx"))
-    if not segment_files:
-        raise ValueError(f"No segment files found in {segments_dir}")
+    segment_files = [f for t in trials for f in sorted(segments_dir.glob(f"{t}_Cam*.xlsx"))]
 
     name_pattern = re.compile(r"^(?P<trial>.+)_Cam(?P<cam>\w+)$")
 
@@ -218,13 +222,29 @@ def main():
         sys.exit(f"Segments directory not found: {segments_dir}")
 
     print(f"Subject: {SUBJECT}")
-    rows = load_windows(segments_dir)
-    print(f"Loaded {len(rows)} segment row(s) from {segments_dir}.\n")
+    print(f"Trials: {', '.join(TRIALS)}")
 
     errors = []
 
+    rows = load_windows(segments_dir, TRIALS)
+    found = {r["trial"] for r in rows}
+
+    # A requested trial with no segment file is worth flagging, not skipping
+    # silently -- it usually means FrameTrimmingDetection.py hasn't been run
+    # on it yet.
+    for trial in TRIALS:
+        if trial not in found:
+            msg = f"No segment files found for trial '{trial}' in {segments_dir}"
+            print(f"  [WARN] {msg}")
+            errors.append(msg)
+
+    if not rows:
+        sys.exit(f"No segment rows loaded from {segments_dir}")
+
+    print(f"Loaded {len(rows)} segment row(s) across {len(found)} trial(s) from {segments_dir}.\n")
+
     if VERIFY_FPS:
-        trials = sorted({r["trial"] for r in rows})
+        trials = [t for t in TRIALS if t in found]
         print("Checking frame rates per camera group...")
         for trial in trials:
             verify_fps_for_trial(trial, errors)

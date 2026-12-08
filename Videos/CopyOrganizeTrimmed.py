@@ -7,11 +7,11 @@ from pathlib import Path
 import shutil
 
 # ---- CONFIG ----
-SUBJECT_W = "OA_GO_S05"       # subject number/folder name in W drive
-SUBJECT_G = "S05"          # subject number/folder name in G drive
-DATE = "8-17-2026"   # date folder name
+SUBJECT_W = "S15"       # subject number/folder name in W drive
+SUBJECT_G = "S15"          # subject number/folder name in G drive
+DATE = "11-18-2026"   # date folder name
 
-COPY_FROM_DIR = Path(r"W:\OA_GaitRetraining\OA_GaitOutside")
+COPY_FROM_DIR = Path(r"G:\Shared drives\HIT\A_OA-GO\Data")
 COPY_TO_DIR = Path(r"G:\Shared drives\HIT\A_OA-GO\Data")
 
 
@@ -21,9 +21,9 @@ CAMERA_SESSION_MAP = {
     "Cam1b": "session_NearCams",
     "Cam2b": "session_NearCams",
     "Cam3b": "session_NearCams",
-    "Cam4b": "session_FarCams",
-    "Cam5b": "session_FarCams",
-    "Cam7b": "session_FarCams",
+    #"Cam4b": "session_FarCams",
+    #"Cam5b": "session_FarCams",
+    #"Cam7b": "session_FarCams",
 }
 
 SPECIAL_TRIALS = ["ExtrinsicsTrial", "static"]

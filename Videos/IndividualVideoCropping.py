@@ -7,9 +7,9 @@ Break it up into the individual trials based on the length/frame count of the tr
 import os
 import subprocess
 
-FULL_VIDEO = r"W:\OA_GaitRetraining\OA_GaitOutside\OA_GO_S05\Videos\Cam7b\8-17-2026\static_toTrim.MP4"
-START_FRAME = 200
-FRAME_LENGTH = 200
+FULL_VIDEO = r"G:\Shared drives\HIT\A_OA-GO\Data\S15\Videos\Cam7b\11-18-2026\static_toTrim.MP4"
+START_FRAME = 135
+FRAME_LENGTH = 419
 TRIAL = "static"
 
 
